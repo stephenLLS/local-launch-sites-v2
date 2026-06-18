@@ -874,6 +874,74 @@
     }
 
     /* =============================================
+       HOSTING & CARE PLAN
+    ============================================= */
+    .hosting-plan { background: var(--sand) !important; }
+    .hosting-plan .service-card { background: var(--white); }
+    .hosting-plan .service-card:nth-child(1),
+    .hosting-plan .service-card:nth-child(2),
+    .hosting-plan .service-card:nth-child(3) { background: var(--white); border-color: var(--border); }
+
+    .hosting-plan-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hosting-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    .hosting-price-card {
+      background: var(--ink);
+      border-radius: var(--r-xl);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .hosting-price-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+
+    .hosting-price-amount {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 44px;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hosting-price-amount span {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      margin-left: 4px;
+    }
+
+    .hosting-price-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 22px;
+    }
+
+    .hosting-price-cta { width: 100%; justify-content: center; }
+
+    @media (max-width: 900px) {
+      .hosting-plan-layout { grid-template-columns: 1fr; }
+      .hosting-price-card { text-align: center; align-items: center; }
+    }
+
+    /* =============================================
        PORTFOLIO PREVIEW
     ============================================= */
     .portfolio-preview { background: var(--chalk); }
@@ -1676,7 +1744,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="section-inner">
       <span class="label-tag">What's Included</span>
       <h2 class="section-title">Everything you need.<br><span class="em">Nothing you don't.</span></h2>
-      <p class="section-lead">No subscriptions. No monthly fees. No lock-in. Just a fast, professional website that's yours forever.</p>
+      <p class="section-lead">No bloated platforms, no page-builder lock-in. Just a fast, professional website that's yours outright — with optional hosting &amp; care if you'd rather not manage it yourself.</p>
       <div class="services-grid">
         <div class="service-card fade-up">
           <span class="service-icon">⚡</span>
@@ -1750,40 +1818,45 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </section>
 
-  <div class="divider-skew-rev"></div>
+  <div class="divider-skew-rev" style="background:var(--sand);"></div>
 
   <!-- =============================================
        HOSTING & CARE PLAN
   ============================================= -->
-  <section class="section services">
+  <section class="section services hosting-plan" id="hosting">
     <div class="section-inner">
-      <span class="label-tag">Don't Want the Hassle?</span>
-      <h2 class="section-title">We can host it.<br><span class="em">And keep it running.</span></h2>
-      <p class="section-lead">No domain registrar to figure out, no hosting dashboard to log into. We set it up and keep it online — for one flat monthly fee.</p>
-      <div class="services-grid">
-        <div class="service-card fade-up">
-          <span class="service-icon">🌐</span>
-          <h3>Domain &amp; Hosting Setup</h3>
-          <p>We register your domain (or connect one you already own) and host your site on a fast, secure Cloudflare CDN.</p>
+      <span class="label-tag" style="color:var(--sky)">Completely Optional</span>
+      <h2 class="section-title">Don't want the hassle?<br><span class="em">We'll host it for you.</span></h2>
+      <p class="section-lead">Your site is yours either way. If you'd rather not deal with a domain registrar or hosting dashboard, we'll set it up and keep it running for one flat monthly fee.</p>
+      <div class="hosting-plan-layout">
+        <div class="services-grid hosting-grid">
+          <div class="service-card fade-up">
+            <span class="service-icon">🌐</span>
+            <h3>Domain &amp; Hosting Setup</h3>
+            <p>We register your domain (or connect one you already own) and host your site on a fast, secure Cloudflare CDN.</p>
+          </div>
+          <div class="service-card fade-up">
+            <span class="service-icon">🛠️</span>
+            <h3>Ongoing Care</h3>
+            <p>Uptime monitoring, security updates, and small content edits — hours, menu items, prices — handled for you.</p>
+          </div>
+          <div class="service-card fade-up">
+            <span class="service-icon">📍</span>
+            <h3>One Point of Contact</h3>
+            <p>If something needs to change or breaks, you call one person — not a help desk.</p>
+          </div>
         </div>
-        <div class="service-card fade-up">
-          <span class="service-icon">🛠️</span>
-          <h3>Ongoing Care</h3>
-          <p>Uptime monitoring, security updates, and small content edits — hours, menu items, prices — handled for you.</p>
+        <div class="hosting-price-card fade-up">
+          <span class="hosting-price-label">Hosting &amp; Care Plan</span>
+          <div class="hosting-price-amount">$29<span>/month CAD</span></div>
+          <p class="hosting-price-note">Cancel anytime. No contract.</p>
+          <a href="contact.html" class="btn-primary hosting-price-cta">Add to My Site <span class="arrow">→</span></a>
         </div>
-        <div class="service-card fade-up">
-          <span class="service-icon">📍</span>
-          <h3>One Point of Contact</h3>
-          <p>If something needs to change or breaks, you call one person — not a help desk.</p>
-        </div>
-      </div>
-      <div style="margin-top:32px;text-align:center;">
-        <span class="portfolio-tag-pill" style="font-size:13px;padding:10px 20px;">$29/month CAD &middot; cancel anytime</span>
       </div>
     </div>
   </section>
 
-  <div class="divider-skew-rev"></div>
+  <div class="divider-skew-rev" style="background:var(--sand);"></div>
 
   <!-- =============================================
        ALL SPARK CALLOUT
